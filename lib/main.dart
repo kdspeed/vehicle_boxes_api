@@ -2,19 +2,19 @@ import 'package:flutter/material.dart';
 import 'result_page.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const VehicleBoxesApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class VehicleBoxesApp extends StatelessWidget {
+  const VehicleBoxesApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: "Vehicle Boxes",
       debugShowCheckedModeBanner: false,
-      title: '3D Load Demo',
       theme: ThemeData(
-        primarySwatch: Colors.blue,
+        useMaterial3: true,
       ),
       home: const HomePage(),
     );
@@ -28,26 +28,21 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Cargo Load Planner"),
+        title: const Text("Home Page"),
       ),
       body: Center(
-        child: ElevatedButton(
-          style: ElevatedButton.styleFrom(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 24,
-              vertical: 16,
-            ),
-            textStyle: const TextStyle(fontSize: 18),
-          ),
-          child: const Text("View Load Result"),
+        child: ElevatedButton.icon(
           onPressed: () {
+            // Navigate to Result Page
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (_) => const ResultPage(),
+                builder: (context) => const ResultPage(),
               ),
             );
           },
+          icon: const Icon(Icons.cloud_download),
+          label: const Text("Fetch Boxes from API"),
         ),
       ),
     );
