@@ -33,4 +33,16 @@ class BoxModel {
       maxWeight: toInt(json['maxWeight']),
     );
   }
+
+  // ✅ Step 2 addition                  changes the boxs into json format
+  Map<String, dynamic> toJson() {
+    return {
+      "id": id,
+      "boxType": boxType,
+      "length": length,
+      "breadth": breadth,
+      "height": height,
+      "maxWeight": maxWeight,
+    };
+  }
 }
