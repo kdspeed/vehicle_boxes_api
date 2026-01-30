@@ -14,8 +14,12 @@ class React3DView extends StatelessWidget {
   static bool _registered = false;
   static bool _listenerAdded = false;
 
+  // ✅ prevents duplicate sending
+  static bool _boxesSent = false;
+
   void _sendBoxesToReact(html.IFrameElement iframe) {
     final data = boxesJsonCache;
+    
 
     if (data == null || data.isEmpty) {
       print("⚠️ No boxesJsonCache found to send");
@@ -29,8 +33,7 @@ class React3DView extends StatelessWidget {
 
     print("✅ Sending boxes to React: length=${data.length}");
 
-    // Send as object (structured clone)
-    iframe.contentWindow?.postMessage(message, "*");
+  
 
     // Also send as string (extra safe)
     iframe.contentWindow?.postMessage(jsonEncode(message), "*");
@@ -51,17 +54,20 @@ class React3DView extends StatelessWidget {
 
         iframe.onLoad.listen((event) {
           print("✅ IFRAME LOADED: ${iframe.src}");
-          // DO NOT send immediately (React may not be ready yet)
+
+          // ✅ reset flag on iframe reload
+          _boxesSent = false;
         });
 
-        // ✅ Add listener once: wait for REACT_READY
+        // ✅ Add listener ONCE
         if (!_listenerAdded) {
           _listenerAdded = true;
 
           html.window.onMessage.listen((event) {
+            print("🔥 RAW MESSAGE: ${event.data}");
+
             final msg = event.data;
 
-            // msg can be object or string
             dynamic data;
             try {
               data = (msg is String) ? jsonDecode(msg) : msg;
@@ -69,7 +75,11 @@ class React3DView extends StatelessWidget {
               data = msg;
             }
 
+            // ✅ Only send once after REACT_READY
             if (data is Map && data["type"] == "REACT_READY") {
+              if (_boxesSent) return;   // ✅ STOP duplicates
+              _boxesSent = true;
+
               print("✅ Received REACT_READY from React");
               _sendBoxesToReact(iframe);
             }

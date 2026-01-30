@@ -46,11 +46,15 @@ class HomePage extends StatelessWidget {
                 builder: (_) => CalcResultPage(
                   vehicleId: 98,
                   boxes: [
-                    {"boxId": 1, "quantity": 50},
-                    {"boxId": 2, "quantity": 20},
-                    {"boxId": 3, "quantity": 52},
-                    {"boxId": 5, "quantity": 22},
-                    {"boxId": 4, "quantity": 52},
+                    {"boxId": 1, "quantity": 100},
+                    {"boxId": 2, "quantity": 100},
+                    {"boxId": 3, "quantity": 100},
+                    {"boxId": 5, "quantity": 100},//custom
+                    {"boxId": 4, "quantity": 0},  //small
+                    {"boxId": 6, "quantity": 100},  //xxl  
+                    {"boxId": 7, "quantity": 100},  //small weights
+                    {"boxId": 8, "quantity": 50},  //small weights-0.5
+                    {"boxId": 9, "quantity": 200},  //small-medium
                   ],
                 ),
               ),
